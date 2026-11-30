@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MATT CELESTE — Video Editor, Motion Designer & Colorist</title>
+  <title>MATT CELESTE — Video Editor & Motion Designer</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script>
     tailwind.config = {
       theme: {
@@ -17,765 +17,209 @@
             snowy: '#FDFDFF',
             yellowpunk: '#B3FD00',
             carbon: '#0D0D0F',
-            carbonlight: '#16161A',
-            carbonborder: '#26262E'
+            carboncard: '#141418',
+            carbonborder: '#24242B'
           },
           fontFamily: {
-            display: ['"Archivo Black"', 'sans-serif'],
-            sans: ['Inter', 'sans-serif'],
-            mono: ['"JetBrains Mono"', 'monospace']
+            display: ['Anton', 'sans-serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif']
           }
         }
       }
     }
   </script>
   <style>
-    :root {
-      --red-orange: #F42902;
-      --snowy-white: #FDFDFF;
-      --yellow-punk: #B3FD00;
-      --deep-carbon: #0D0D0F;
-    }
-
     body {
       background-color: #0D0D0F;
       color: #FDFDFF;
-      font-family: 'Inter', sans-serif;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       overflow-x: hidden;
     }
 
-    .bg-hero-grid {
+    .hero-grid {
       background-color: #F42902;
       background-image:
         linear-gradient(to right, rgba(253, 253, 255, 0.14) 1px, transparent 1px),
         linear-gradient(to bottom, rgba(253, 253, 255, 0.14) 1px, transparent 1px);
-      background-size: 56px 56px;
+      background-size: 40px 40px;
     }
 
-    .bg-carbon-grid {
-      background-color: #0D0D0F;
-      background-image:
-        linear-gradient(to right, rgba(253, 253, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(253, 253, 255, 0.04) 1px, transparent 1px);
-      background-size: 64px 64px;
-    }
-
-    .hero-display-text {
-      font-family: 'Archivo Black', sans-serif;
-      line-height: 0.86;
-      letter-spacing: -0.045em;
-      text-transform: uppercase;
-    }
-
-    .frosted-badge {
-      background: linear-gradient(145deg, rgba(253, 253, 255, 0.34) 0%, rgba(244, 41, 2, 0.58) 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1.5px solid rgba(253, 253, 255, 0.55);
-      box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.6);
-      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
-    }
-
-    .frosted-badge-left {
-      transform: rotate(-11deg);
-    }
-    .frosted-badge-left:hover {
-      transform: rotate(-4deg) scale(1.05) translateY(-4px);
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-    }
-
-    .frosted-badge-right {
-      transform: rotate(9deg);
-    }
-    .frosted-badge-right:hover {
-      transform: rotate(3deg) scale(1.05) translateY(-4px);
-      box-shadow: 0 30px 60px -12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.8);
-    }
-
-    @keyframes spinSlow {
-      from { transform: rotate(0deg); }
-      to { transform: rotate(360deg); }
-    }
-
-    .spin-badge {
-      animation: spinSlow 14s linear infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.85); }
-    }
-
-    .live-dot {
-      animation: pulseDot 1.8s ease-in-out infinite;
-    }
-
-    .color-slider-handle {
-      box-shadow: 0 0 0 4px rgba(13, 13, 15, 0.85), 0 10px 25px rgba(0, 0, 0, 0.6);
-    }
-
-    ::-webkit-scrollbar {
-      width: 10px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #0D0D0F;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #26262E;
-      border-radius: 9999px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #F42902;
+    .glass-pill {
+      background: linear-gradient(135deg, rgba(253, 253, 255, 0.28), rgba(244, 41, 2, 0.55));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(253, 253, 255, 0.6);
+      box-shadow: 0 16px 32px -8px rgba(0, 0, 0, 0.35);
     }
   </style>
 </head>
-<body class="bg-carbon-grid selection:bg-yellowpunk selection:text-carbon antialiased">
+<body class="bg-carbon text-snowy antialiased selection:bg-yellowpunk selection:text-carbon">
 
-  <div id="toast-notification" class="fixed bottom-6 right-6 z-50 pointer-events-none opacity-0 translate-y-4 transition-all duration-300">
-    <div class="bg-yellowpunk text-carbon px-5 py-3.5 rounded-2xl shadow-2xl border-2 border-carbon flex items-center gap-3 font-bold text-sm">
-      <span class="w-2.5 h-2.5 rounded-full bg-redorange"></span>
-      <span id="toast-message">Copied to clipboard!</span>
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300">
+    <div class="bg-yellowpunk text-carbon px-4 py-3 rounded-full shadow-2xl border-2 border-carbon font-bold text-xs sm:text-sm flex items-center gap-2">
+      <span class="w-2 h-2 rounded-full bg-redorange"></span>
+      <span id="toast-text">Email copied to clipboard</span>
     </div>
   </div>
 
-  <div class="max-w-[1440px] mx-auto px-3 sm:px-6 pt-3 sm:pt-6 pb-20">
+  <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 pb-12">
 
-    <header class="bg-hero-grid rounded-[28px] sm:rounded-[40px] p-4 sm:p-8 lg:p-10 relative overflow-hidden shadow-2xl border border-white/15">
-      
-      <nav class="flex flex-wrap items-center justify-between gap-4 relative z-30">
-        <a href="#" class="flex items-center gap-1.5 group">
-          <span class="bg-snowy text-redorange font-display text-xs sm:text-sm tracking-tight px-3.5 py-2 rounded-full shadow-sm">
-            MATT
-          </span>
-          <span class="bg-redorange text-yellowpunk border-2 border-yellowpunk font-display text-xs sm:text-sm tracking-tight px-3.5 py-1.5 rounded-full">
-            STUDIO
-          </span>
+    <header class="hero-grid rounded-[24px] sm:rounded-[32px] p-5 sm:p-8 relative overflow-hidden shadow-2xl border border-white/15">
+      <div class="flex items-center justify-between gap-4 relative z-10">
+        <a href="#" class="font-display text-xl sm:text-2xl tracking-wide text-snowy uppercase">
+          MATT CELESTE
         </a>
-
-        <div class="hidden md:flex items-center gap-2">
-          <a href="#showreel" class="px-4 py-1.5 rounded-full border border-snowy/60 text-snowy text-xs font-semibold tracking-wide hover:bg-snowy hover:text-redorange transition">
-            Showreel
-          </a>
-          <a href="#work" class="px-4 py-1.5 rounded-full border border-snowy/60 text-snowy text-xs font-semibold tracking-wide hover:bg-snowy hover:text-redorange transition">
-            Selected Work
-          </a>
-          <a href="#colorlab" class="px-4 py-1.5 rounded-full border border-snowy/60 text-snowy text-xs font-semibold tracking-wide hover:bg-snowy hover:text-redorange transition">
-            Color Lab
-          </a>
-          <a href="#workflow" class="px-4 py-1.5 rounded-full border border-snowy/60 text-snowy text-xs font-semibold tracking-wide hover:bg-snowy hover:text-redorange transition">
-            Why Not Drive?
-          </a>
-        </div>
-
-        <div class="flex items-center gap-2">
-          <a href="#book" class="px-5 py-2 rounded-full border-2 border-snowy bg-snowy/10 backdrop-blur-md text-snowy hover:bg-yellowpunk hover:text-carbon hover:border-yellowpunk font-bold text-xs sm:text-sm tracking-tight transition flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-yellowpunk live-dot"></span>
-            Book an Edit
-          </a>
-        </div>
-      </nav>
-
-      <div class="relative my-10 sm:my-16 lg:my-20 flex flex-col items-center justify-center text-center select-none">
-
-        <svg class="hidden sm:block absolute left-[6%] lg:left-[12%] bottom-[6%] w-24 lg:w-36 h-24 lg:h-36 z-20 pointer-events-none" viewBox="0 0 140 140" fill="none">
-          <path d="M22 115 C15 70, 50 125, 48 68 C47 35, 82 55, 108 32" stroke="#B3FD00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M84 26 L112 28 L104 56" stroke="#B3FD00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <svg class="hidden sm:block absolute right-[6%] lg:right-[11%] top-[8%] w-28 lg:w-40 h-28 lg:h-40 z-20 pointer-events-none" viewBox="0 0 160 160" fill="none">
-          <path d="M95 24 C135 12, 148 68, 102 96 C78 110, 52 108, 36 104" stroke="#B3FD00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-          <path d="M62 84 L32 104 L58 124" stroke="#B3FD00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-
-        <div class="relative z-10 w-full max-w-6xl mx-auto">
-          <div class="hero-display-text text-[15vw] sm:text-[13.5vw] lg:text-[148px] text-snowy">
-            <div class="flex items-center justify-center">
-              <span class="text-yellowpunk inline-block -rotate-12 mr-1 sm:mr-3 drop-shadow-md">#</span>
-              <span>CUT.</span>
-            </div>
-            <div>MOTION</div>
-            <div>GRADE.</div>
-            <div>STORY</div>
-          </div>
-
-          <a href="#work" class="frosted-badge frosted-badge-left hidden sm:flex flex-col items-center justify-center w-44 lg:w-52 p-4 lg:p-5 rounded-[28px] absolute left-[14%] lg:left-[18%] -bottom-6 z-30 cursor-pointer text-snowy">
-            <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-carbon/90 border-2 border-snowy/80 flex items-center justify-center mb-2.5 shadow-inner">
-              <svg class="w-9 h-9 text-yellowpunk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <rect x="2" y="4" width="20" height="16" rx="3"/>
-                <path d="M2 8h20M2 16h20M6 4v4M12 4v4M18 4v4M6 16v4M12 16v4M18 16v4"/>
-              </svg>
-            </div>
-            <span class="font-bold text-sm lg:text-base tracking-tight">nle.timeline</span>
-            <span class="font-mono text-[11px] text-snowy/90 mt-0.5">DOCU & MOTION</span>
-          </a>
-
-          <a href="#colorlab" class="frosted-badge frosted-badge-right hidden sm:flex flex-col items-center justify-center w-44 lg:w-52 p-4 lg:p-5 rounded-[28px] absolute right-[15%] lg:right-[19%] top-[24%] z-30 cursor-pointer text-snowy">
-            <div class="w-16 h-16 lg:w-20 lg:h-20 rounded-full bg-carbon/90 border-2 border-snowy/80 flex items-center justify-center mb-2.5 shadow-inner">
-              <svg class="w-9 h-9 text-redorange" viewBox="0 0 24 24" fill="none">
-                <circle cx="12" cy="8" r="5" fill="#F42902" fill-opacity="0.85"/>
-                <circle cx="8.5" cy="14" r="5" fill="#B3FD00" fill-opacity="0.85"/>
-                <circle cx="15.5" cy="14" r="5" fill="#38BDF8" fill-opacity="0.85"/>
-              </svg>
-            </div>
-            <span class="font-bold text-sm lg:text-base tracking-tight">10bit.grade</span>
-            <span class="font-mono text-[11px] text-snowy/90 mt-0.5">DAVINCI + AE</span>
-          </a>
-        </div>
-
-        <div class="grid grid-cols-2 gap-3 sm:hidden w-full mt-6 z-20">
-          <a href="#work" class="frosted-badge p-3.5 rounded-2xl flex items-center gap-3 text-left">
-            <div class="w-10 h-10 rounded-full bg-carbon flex items-center justify-center shrink-0">
-              <span class="text-yellowpunk font-mono text-xs font-bold">NLE</span>
-            </div>
-            <div>
-              <div class="font-bold text-xs text-snowy">nle.timeline</div>
-              <div class="font-mono text-[10px] text-snowy/80">Docu & Motion</div>
-            </div>
-          </a>
-          <a href="#colorlab" class="frosted-badge p-3.5 rounded-2xl flex items-center gap-3 text-left">
-            <div class="w-10 h-10 rounded-full bg-carbon flex items-center justify-center shrink-0">
-              <span class="text-yellowpunk font-mono text-xs font-bold">LUT</span>
-            </div>
-            <div>
-              <div class="font-bold text-xs text-snowy">10bit.grade</div>
-              <div class="font-mono text-[10px] text-snowy/80">DaVinci + AE</div>
-            </div>
-          </a>
-        </div>
+        <a href="mailto:mattjefersonceleste@gmail.com" id="hire-btn" class="px-5 py-2.5 rounded-full bg-yellowpunk text-carbon font-extrabold text-xs sm:text-sm uppercase tracking-wider hover:bg-snowy transition shadow-lg">
+          HIRE ME
+        </a>
       </div>
 
-      <div class="relative z-30 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 pt-4 border-t border-snowy/25">
-        <div class="max-w-xl">
-          <div class="inline-flex items-center gap-2 bg-carbon/90 text-yellowpunk font-mono text-xs px-3 py-1.5 rounded-full mb-3">
-            <span>NO MESSY GOOGLE DRIVES</span>
-            <span>•</span>
-            <span>FRAME-ACCURATE DELIVERY</span>
-          </div>
-          <p class="text-snowy font-medium text-sm sm:text-base leading-relaxed">
-            High-retention <strong class="underline decoration-yellowpunk decoration-2 underline-offset-4">Documentaries</strong>, kinetic <strong class="underline decoration-yellowpunk decoration-2 underline-offset-4">Motion Graphics</strong>, 10-bit <strong class="underline decoration-yellowpunk decoration-2 underline-offset-4">Color Grading</strong>, and high-energy <strong class="underline decoration-yellowpunk decoration-2 underline-offset-4">Event Recaps</strong> built to hold attention from frame one.
-          </p>
+      <div class="mt-7 sm:mt-10 mb-2 relative z-10 max-w-4xl">
+        <div class="inline-flex items-center gap-2 glass-pill px-3.5 py-1.5 rounded-full -rotate-2 mb-4">
+          <span class="w-2 h-2 rounded-full bg-yellowpunk"></span>
+          <span class="text-snowy font-bold text-[11px] sm:text-xs uppercase tracking-wider">Available for Freelance & Retainers</span>
         </div>
 
-        <a href="#showreel" class="self-end sm:self-auto relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-yellowpunk flex items-center justify-center shadow-xl hover:scale-105 transition-transform group shrink-0">
-          <svg class="w-full h-full p-1.5 spin-badge" viewBox="0 0 120 120">
-            <defs>
-              <path id="circlePath" d="M 60, 60 m -46, 0 a 46,46 0 1,1 92,0 a 46,46 0 1,1 -92,0"/>
-            </defs>
-            <text fill="#0D0D0F" font-family="JetBrains Mono, monospace" font-size="9.3" font-weight="700" letter-spacing="1.5">
-              <textPath href="#circlePath">PLAY SHOWREEL • AVAILABLE NOW • </textPath>
-            </text>
+        <div class="relative inline-block">
+          <h1 class="font-display text-5xl sm:text-7xl lg:text-[84px] leading-[0.92] tracking-tight text-snowy uppercase">
+            CUTS THAT HOLD ATTENTION.
+          </h1>
+          <svg class="hidden sm:block w-16 h-16 lg:w-20 lg:h-20 text-yellowpunk absolute -right-20 -bottom-2 pointer-events-none" viewBox="0 0 100 100" fill="none">
+            <path d="M16 20 C48 16, 68 42, 62 76" stroke="#B3FD00" stroke-width="7" stroke-linecap="round"/>
+            <path d="M44 62 L62 80 L80 62" stroke="#B3FD00" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <div class="absolute inset-0 flex items-center justify-center">
-            <svg class="w-10 h-10 text-carbon group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" viewBox="0 0 40 40" fill="none">
-              <path d="M10 26 C14 14, 20 26, 29 12" stroke="#0D0D0F" stroke-width="3.2" stroke-linecap="round"/>
-              <path d="M21 11 L30 11 L29 20" stroke="#0D0D0F" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </div>
-        </a>
+        </div>
+
+        <p class="mt-4 text-snowy/95 font-semibold text-xs sm:text-base tracking-wide">
+          Documentaries • Motion Graphics • Color Grading • Event Recaps
+        </p>
       </div>
     </header>
 
-    <section id="showreel" class="mt-12 sm:mt-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
-        <div>
-          <div class="flex items-center gap-2 font-mono text-xs text-yellowpunk uppercase tracking-widest mb-2">
-            <span class="w-2 h-2 rounded-full bg-redorange"></span>
-            <span>01 // MASTER SHOWREEL DECK</span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-snowy">
-            60 Seconds of Proof.
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="toggle-embed-btn" class="px-4 py-2 rounded-full bg-carbonlight border border-carbonborder hover:border-yellowpunk text-xs font-mono text-snowy/90 transition flex items-center gap-2">
-            <svg class="w-3.5 h-3.5 text-yellowpunk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
-              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
-            </svg>
-            <span>Paste Your YouTube / Vimeo URL</span>
-          </button>
-          <button id="aspect-toggle-btn" class="px-4 py-2 rounded-full bg-carbonlight border border-carbonborder hover:border-redorange text-xs font-mono text-snowy/90 transition">
-            MATTE: <span id="aspect-label" class="text-yellowpunk font-bold">2.39:1 ANAMORPHIC</span>
-          </button>
-        </div>
-      </div>
-
-      <div id="custom-embed-drawer" class="hidden mb-4 p-4 rounded-2xl bg-carbonlight border border-carbonborder">
-        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
-          <input id="yt-url-input" type="text" placeholder="Paste any YouTube link (e.g. https://www.youtube.com/watch?v=...) to test your own reel live" class="flex-1 bg-carbon border border-carbonborder rounded-xl px-4 py-2.5 text-sm text-snowy font-mono focus:outline-none focus:border-yellowpunk" />
-          <div class="flex gap-2">
-            <button id="load-yt-btn" class="px-5 py-2.5 rounded-xl bg-yellowpunk text-carbon font-bold text-xs uppercase tracking-wider hover:bg-snowy transition">
-              Load Video
-            </button>
-            <button id="reset-synth-btn" class="px-4 py-2.5 rounded-xl bg-carbon border border-carbonborder text-snowy/80 font-mono text-xs hover:text-snowy transition">
-              Use Interactive Demo Reel
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-carbonlight border-2 border-carbonborder rounded-[28px] sm:rounded-[36px] p-3 sm:p-5 shadow-2xl">
-        
-        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-carbonborder font-mono text-xs">
-          <div class="flex items-center gap-3">
-            <span class="px-2.5 py-1 rounded-md bg-redorange text-snowy font-bold">REC • 4K 10-BIT</span>
-            <span id="reel-scene-indicator" class="text-snowy/80">CH 01 // DOCUMENTARY PACING</span>
-          </div>
-          <div class="flex items-center gap-4">
-            <span class="hidden sm:inline text-snowy/50">COLOR SPACE: REC.709 (2.4)</span>
-            <span id="reel-timecode" class="bg-carbon px-3 py-1 rounded-md text-yellowpunk font-bold tracking-wider border border-carbonborder">00:00:00:00</span>
-          </div>
-        </div>
-
-        <div class="relative w-full aspect-video bg-carbon rounded-2xl overflow-hidden group select-none">
-          <canvas id="showreel-canvas" class="w-full h-full block cursor-pointer"></canvas>
-          <iframe id="youtube-iframe" class="hidden w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-
-          <div id="letterbox-top" class="pointer-events-none absolute top-0 left-0 right-0 h-[11%] bg-black transition-all duration-300 z-10"></div>
-          <div id="letterbox-bottom" class="pointer-events-none absolute bottom-0 left-0 right-0 h-[11%] bg-black transition-all duration-300 z-10"></div>
-
-          <div class="absolute bottom-4 left-4 right-4 z-20 flex flex-wrap items-center justify-between gap-3 bg-carbon/85 backdrop-blur-md border border-white/15 px-4 py-3 rounded-2xl">
-            <div class="flex items-center gap-3">
-              <button id="reel-play-btn" class="w-10 h-10 rounded-xl bg-yellowpunk text-carbon flex items-center justify-center hover:bg-snowy transition font-bold">
-                <svg id="play-icon" class="w-5 h-5 hidden" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                <svg id="pause-icon" class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>
-              </button>
-              <div>
-                <div class="text-xs font-bold text-snowy">2026 DIRECTOR & EDITOR CUT</div>
-                <div class="text-[11px] font-mono text-snowy/60">Click chapter markers to scrub disciplines</div>
-              </div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button data-chapter="0" class="reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-redorange text-snowy font-bold transition">
-                01 DOCU
-              </button>
-              <button data-chapter="1" class="reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-carbonlight text-snowy/70 hover:text-snowy transition">
-                02 MOTION
-              </button>
-              <button data-chapter="2" class="reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-carbonlight text-snowy/70 hover:text-snowy transition">
-                03 COLOR
-              </button>
-              <button data-chapter="3" class="reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-carbonlight text-snowy/70 hover:text-snowy transition">
-                04 EVENT
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="work" class="mt-20 sm:mt-28">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-        <div>
-          <div class="flex items-center gap-2 font-mono text-xs text-yellowpunk uppercase tracking-widest mb-2">
-            <span class="w-2 h-2 rounded-full bg-redorange"></span>
-            <span>02 // CATEGORIZED CASE STUDIES</span>
-          </div>
-          <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-snowy">
-            Selected Timeline Work
-          </h2>
-        </div>
-
-        <div id="filter-bar" class="flex flex-wrap items-center gap-2">
-          <button data-filter="all" class="filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-yellowpunk text-carbon transition">
-            All Work (8)
-          </button>
-          <button data-filter="documentary" class="filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbonlight text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
-            Documentaries
-          </button>
-          <button data-filter="motion" class="filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbonlight text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
-            Motion Graphics
-          </button>
-          <button data-filter="color" class="filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbonlight text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
-            Color Grading
-          </button>
-          <button data-filter="events" class="filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbonlight text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
-            Event Recaps
-          </button>
-        </div>
-      </div>
-
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
-    </section>
-
-    <section id="colorlab" class="mt-20 sm:mt-28">
-      <div class="bg-carbonlight border-2 border-carbonborder rounded-[28px] sm:rounded-[40px] p-5 sm:p-8 lg:p-10">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
-          <div>
-            <div class="flex items-center gap-2 font-mono text-xs text-yellowpunk uppercase tracking-widest mb-2">
-              <span class="w-2 h-2 rounded-full bg-redorange"></span>
-              <span>03 // INTERACTIVE DAVINCI RESOLVE SUITE</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-snowy">
-              10-Bit Log vs. Final Grade
-            </h2>
-            <p class="text-snowy/70 text-sm sm:text-base mt-2 max-w-2xl">
-              Drag the split-screen wipe below to inspect how flat camera log footage is transformed with custom Color Space Transforms, skin-tone isolation, and film print emulation.
-            </p>
-          </div>
-
-          <div class="flex flex-wrap gap-2">
-            <button data-grade="0" class="grade-preset-btn px-4 py-2 rounded-xl font-mono text-xs bg-redorange text-snowy font-bold transition">
-              01 // SONY FX6 DOCU SKIN
-            </button>
-            <button data-grade="1" class="grade-preset-btn px-4 py-2 rounded-xl font-mono text-xs bg-carbon border border-carbonborder text-snowy/80 hover:text-snowy transition">
-              02 // NIGHT FESTIVAL HALATION
-            </button>
-            <button data-grade="2" class="grade-preset-btn px-4 py-2 rounded-xl font-mono text-xs bg-carbon border border-carbonborder text-snowy/80 hover:text-snowy transition">
-              03 // COMMERCIAL ANAMORPHIC
-            </button>
-          </div>
-        </div>
-
-        <div id="color-comparison-stage" class="relative w-full aspect-video rounded-2xl overflow-hidden bg-carbon border border-carbonborder select-none cursor-ew-resize">
-          <canvas id="color-canvas" class="w-full h-full block"></canvas>
-
-          <div class="pointer-events-none absolute top-4 left-4 bg-carbon/85 backdrop-blur-md border border-white/15 px-3.5 py-1.5 rounded-full font-mono text-xs text-snowy/90">
-            BEFORE // <span id="raw-profile-label" class="text-yellowpunk">S-LOG3 / S-GAMUT3.CINE</span>
-          </div>
-
-          <div class="pointer-events-none absolute top-4 right-4 bg-redorange text-snowy px-3.5 py-1.5 rounded-full font-mono text-xs font-bold shadow-lg">
-            AFTER // <span id="graded-profile-label">KODAK 2383 SPLIT-TONE</span>
-          </div>
-
-          <div id="slider-divider" class="pointer-events-none absolute top-0 bottom-0 w-1 bg-yellowpunk" style="left: 50%;">
-            <div class="color-slider-handle absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-12 h-12 rounded-full bg-yellowpunk text-carbon flex items-center justify-center font-bold">
-              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                <path d="M15 18l6-6-6-6M9 6l-6 6 6 6"/>
-              </svg>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-5">
-          <div class="bg-carbon p-3.5 rounded-2xl border border-carbonborder">
-            <div class="font-mono text-[10px] text-snowy/50">NODE 01</div>
-            <div class="font-bold text-xs text-snowy mt-0.5">CST Log → DaVinci WG</div>
-          </div>
-          <div class="bg-carbon p-3.5 rounded-2xl border border-carbonborder">
-            <div class="font-mono text-[10px] text-snowy/50">NODE 02</div>
-            <div class="font-bold text-xs text-snowy mt-0.5">HDR Primaries & Contrast</div>
-          </div>
-          <div class="bg-carbon p-3.5 rounded-2xl border border-carbonborder">
-            <div class="font-mono text-[10px] text-snowy/50">NODE 03</div>
-            <div class="font-bold text-xs text-yellowpunk mt-0.5">HSL Skin Qualifier</div>
-          </div>
-          <div class="bg-carbon p-3.5 rounded-2xl border border-carbonborder">
-            <div class="font-mono text-[10px] text-snowy/50">NODE 04</div>
-            <div class="font-bold text-xs text-snowy mt-0.5">Teal/Amber Split Curve</div>
-          </div>
-          <div class="bg-carbon p-3.5 rounded-2xl border border-carbonborder col-span-2 sm:col-span-1">
-            <div class="font-mono text-[10px] text-snowy/50">NODE 05</div>
-            <div class="font-bold text-xs text-redorange mt-0.5">2383 Print + Halation</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="workflow" class="mt-20 sm:mt-28">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div class="lg:col-span-5 bg-redorange rounded-[28px] sm:rounded-[36px] p-6 sm:p-9 text-snowy flex flex-col justify-between relative overflow-hidden">
-          <div>
-            <span class="inline-block bg-carbon text-yellowpunk font-mono text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
-              CLIENT EXPERIENCE
-            </span>
-            <h3 class="font-display text-3xl sm:text-4xl uppercase leading-none tracking-tight">
-              Why Clients Hire Me Over "Google Drive" Editors
-            </h3>
-            <p class="mt-4 text-snowy/90 text-sm sm:text-base leading-relaxed">
-              Sending unorganized folders wastes a producer's day. Every project I cut comes with structured versions, timecoded review links, and separated audio stems ready for immediate publishing.
-            </p>
-          </div>
-
-          <div class="mt-8 pt-6 border-t border-snowy/25 grid grid-cols-2 gap-4">
-            <div>
-              <div class="font-display text-3xl text-yellowpunk">48 HR</div>
-              <div class="text-xs text-snowy/85 font-medium mt-1">First Assembly Turnaround</div>
-            </div>
-            <div>
-              <div class="font-display text-3xl text-snowy">100%</div>
-              <div class="text-xs text-snowy/85 font-medium mt-1">Project File & Stem Backup</div>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div class="bg-carbonlight border border-carbonborder rounded-[28px] p-6 flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-yellowpunk/15 border border-yellowpunk/40 text-yellowpunk font-mono text-sm font-bold flex items-center justify-center">01</div>
-            <div class="mt-6">
-              <h4 class="font-bold text-lg text-snowy">Story-First Assembly</h4>
-              <p class="text-xs sm:text-sm text-snowy/65 mt-2 leading-relaxed">
-                Before touching flashy transitions, I map the narrative arc, cut dead air, and build an emotional hook in the first 5 seconds.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-carbonlight border border-carbonborder rounded-[28px] p-6 flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-redorange/15 border border-redorange/40 text-redorange font-mono text-sm font-bold flex items-center justify-center">02</div>
-            <div class="mt-6">
-              <h4 class="font-bold text-lg text-snowy">Bespoke Motion Graphics</h4>
-              <p class="text-xs sm:text-sm text-snowy/65 mt-2 leading-relaxed">
-                No cheap drag-and-drop templates. Custom After Effects 3D camera tracking, kinetic typography, and map animations tailored to your brand.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-carbonlight border border-carbonborder rounded-[28px] p-6 flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-yellowpunk/15 border border-yellowpunk/40 text-yellowpunk font-mono text-sm font-bold flex items-center justify-center">03</div>
-            <div class="mt-6">
-              <h4 class="font-bold text-lg text-snowy">Calibrated Color & Mix</h4>
-              <p class="text-xs sm:text-sm text-snowy/65 mt-2 leading-relaxed">
-                Every cut is graded in DaVinci Resolve for true skin tones and mastered to -14 LUFS broadcast loudness with crisp SFX risers.
-              </p>
-            </div>
-          </div>
-
-          <div class="bg-carbonlight border border-carbonborder rounded-[28px] p-6 flex flex-col justify-between">
-            <div class="w-10 h-10 rounded-xl bg-redorange/15 border border-redorange/40 text-redorange font-mono text-sm font-bold flex items-center justify-center">04</div>
-            <div class="mt-6">
-              <h4 class="font-bold text-lg text-snowy">Multi-Ratio Mastering</h4>
-              <p class="text-xs sm:text-sm text-snowy/65 mt-2 leading-relaxed">
-                Simultaneous delivery in 16:9 4K Master, 9:16 vertical social cutdowns, and clean caption-free versions.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="book" class="mt-20 sm:mt-28">
-      <div class="bg-carbonlight border-2 border-carbonborder rounded-[28px] sm:rounded-[40px] p-6 sm:p-10 lg:p-12">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-          
-          <div class="lg:col-span-6">
-            <div class="inline-flex items-center gap-2 bg-yellowpunk text-carbon font-mono text-xs font-bold px-3.5 py-1.5 rounded-full mb-4">
-              <span class="w-2 h-2 rounded-full bg-redorange"></span>
-              <span>INSTANT PROJECT SCOPEBUILDER</span>
-            </div>
-            <h2 class="font-display text-3xl sm:text-5xl uppercase tracking-tight text-snowy leading-none">
-              Let's Cut Your Next Project.
-            </h2>
-            <p class="text-snowy/70 text-sm sm:text-base mt-4">
-              Select what you need below to generate an instant turnaround estimate and a ready-to-send project brief.
-            </p>
-
-            <div class="mt-7 space-y-5">
-              <div>
-                <label class="block font-mono text-xs text-snowy/60 uppercase mb-2">1. Select Discipline</label>
-                <div class="grid grid-cols-2 gap-2.5" id="scope-type-group">
-                  <button type="button" data-scope="Documentary Edit" data-rate="$450 – $1,200" data-days="4–6 Days" class="scope-btn p-3.5 rounded-2xl border-2 border-yellowpunk bg-yellowpunk/10 text-left transition">
-                    <div class="font-bold text-xs sm:text-sm text-snowy">Documentary Edit</div>
-                    <div class="font-mono text-[11px] text-yellowpunk mt-0.5">Story Arc + SFX + Grade</div>
-                  </button>
-                  <button type="button" data-scope="Motion Graphics Reel" data-rate="$300 – $850" data-days="2–4 Days" class="scope-btn p-3.5 rounded-2xl border border-carbonborder bg-carbon text-left transition hover:border-snowy/40">
-                    <div class="font-bold text-xs sm:text-sm text-snowy">Motion Graphics</div>
-                    <div class="font-mono text-[11px] text-snowy/60 mt-0.5">After Effects + 3D Track</div>
-                  </button>
-                  <button type="button" data-scope="10-Bit Color Grade" data-rate="$200 – $600" data-days="24–48 Hours" class="scope-btn p-3.5 rounded-2xl border border-carbonborder bg-carbon text-left transition hover:border-snowy/40">
-                    <div class="font-bold text-xs sm:text-sm text-snowy">Color Grading</div>
-                    <div class="font-mono text-[11px] text-snowy/60 mt-0.5">DaVinci Shot Match + LUT</div>
-                  </button>
-                  <button type="button" data-scope="Event Recap / Aftermovie" data-rate="$250 – $700" data-days="48–72 Hours" class="scope-btn p-3.5 rounded-2xl border border-carbonborder bg-carbon text-left transition hover:border-snowy/40">
-                    <div class="font-bold text-xs sm:text-sm text-snowy">Event Recap</div>
-                    <div class="font-mono text-[11px] text-snowy/60 mt-0.5">Beat-Sync + Speed Ramps</div>
-                  </button>
-                </div>
-              </div>
-
-              <div>
-                <label class="block font-mono text-xs text-snowy/60 uppercase mb-2">2. Turnaround Speed</label>
-                <div class="grid grid-cols-3 gap-2.5" id="urgency-group">
-                  <button type="button" data-urgency="Standard Schedule" class="urgency-btn py-2.5 px-3 rounded-xl border-2 border-redorange bg-redorange/15 text-xs font-bold text-snowy">
-                    Standard
-                  </button>
-                  <button type="button" data-urgency="48H Priority" class="urgency-btn py-2.5 px-3 rounded-xl border border-carbonborder bg-carbon text-xs font-bold text-snowy/75">
-                    48H Priority
-                  </button>
-                  <button type="button" data-urgency="24H Rush Turnaround" class="urgency-btn py-2.5 px-3 rounded-xl border border-carbonborder bg-carbon text-xs font-bold text-snowy/75">
-                    24H Overnight
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="lg:col-span-6 flex flex-col justify-between bg-carbon rounded-[28px] p-6 sm:p-8 border border-carbonborder">
-            <div>
-              <div class="flex items-center justify-between pb-4 border-b border-carbonborder">
-                <div>
-                  <span class="font-mono text-xs text-snowy/50">ESTIMATED TURNAROUND</span>
-                  <div id="est-days" class="font-display text-2xl sm:text-3xl text-yellowpunk mt-0.5">4–6 Days</div>
-                </div>
-                <div class="text-right">
-                  <span class="font-mono text-xs text-snowy/50">TYPICAL PROJECT RANGE</span>
-                  <div id="est-rate" class="font-display text-2xl sm:text-3xl text-snowy mt-0.5">$450 – $1,200</div>
-                </div>
-              </div>
-
-              <div class="mt-5">
-                <label class="block font-mono text-xs text-snowy/60 uppercase mb-2">Auto-Generated Project Brief (Editable)</label>
-                <textarea id="brief-textarea" rows="4" class="w-full bg-carbonlight border border-carbonborder rounded-2xl p-4 text-xs sm:text-sm font-mono text-snowy focus:outline-none focus:border-yellowpunk"></textarea>
-              </div>
-            </div>
-
-            <div class="mt-6 flex flex-col sm:flex-row gap-3">
-              <button id="copy-brief-btn" class="flex-1 py-4 px-5 rounded-2xl bg-yellowpunk text-carbon font-display text-xs sm:text-sm uppercase tracking-wider hover:bg-snowy transition flex items-center justify-center gap-2">
-                <span>Copy Brief & Email</span>
-              </button>
-              <button id="copy-email-btn" class="py-4 px-5 rounded-2xl bg-redorange text-snowy font-mono text-xs font-bold uppercase tracking-wider hover:opacity-90 transition">
-                matt@celestecuts.com
-              </button>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </div>
-
-  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-md p-4">
-    <div class="bg-carbonlight border-2 border-carbonborder rounded-[28px] max-w-3xl w-full overflow-hidden shadow-2xl">
-      <div class="flex items-center justify-between px-6 py-4 border-b border-carbonborder">
-        <div class="flex items-center gap-2.5">
-          <span id="modal-category" class="px-3 py-1 rounded-full bg-redorange text-snowy font-mono text-xs font-bold uppercase"></span>
-          <span id="modal-specs" class="font-mono text-xs text-snowy/60"></span>
-        </div>
-        <button id="close-modal-btn" class="w-9 h-9 rounded-full bg-carbon border border-carbonborder text-snowy flex items-center justify-center hover:border-yellowpunk">
-          ✕
+    <main id="showcase" class="mt-6 sm:mt-8">
+      <div id="filter-bar" class="flex items-center gap-2 overflow-x-auto pb-2 mb-4 no-scrollbar">
+        <button data-category="ALL" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-yellowpunk text-carbon transition">
+          ALL
+        </button>
+        <button data-category="DOCUMENTARIES" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carboncard text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
+          DOCUMENTARIES
+        </button>
+        <button data-category="MOTION GRAPHICS" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carboncard text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
+          MOTION GRAPHICS
+        </button>
+        <button data-category="COLOR GRADING" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carboncard text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
+          COLOR GRADING
+        </button>
+        <button data-category="EVENT RECAPS" class="filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carboncard text-snowy/80 border border-carbonborder hover:border-snowy/40 transition">
+          EVENT RECAPS
         </button>
       </div>
-      <div class="p-6">
-        <canvas id="modal-preview-canvas" class="w-full aspect-video rounded-2xl bg-carbon border border-carbonborder mb-5"></canvas>
-        <h3 id="modal-title" class="font-display text-2xl sm:text-3xl text-snowy uppercase"></h3>
-        <p id="modal-solution" class="text-snowy/80 text-sm sm:text-base mt-2 leading-relaxed"></p>
-        <div class="mt-5 pt-4 border-t border-carbonborder flex flex-wrap items-center justify-between gap-3">
-          <div id="modal-software" class="flex flex-wrap gap-2"></div>
-          <a href="#book" id="modal-book-similar" class="px-5 py-2.5 rounded-full bg-yellowpunk text-carbon font-bold text-xs uppercase tracking-wider">
-            Book Similar Edit →
-          </a>
+
+      <section class="bg-carboncard border border-carbonborder rounded-[24px] p-3 sm:p-4 shadow-2xl">
+        <div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black">
+          <iframe id="main-player" class="w-full h-full border-0" src="" title="Selected Video Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
         </div>
+
+        <div class="mt-3.5 px-1 flex flex-wrap items-center justify-between gap-2">
+          <h2 id="active-title" class="font-display text-2xl sm:text-3xl tracking-wide text-snowy uppercase">
+            LOADING SHOWCASE...
+          </h2>
+          <span id="active-category" class="px-3.5 py-1 rounded-full bg-redorange text-snowy font-extrabold text-[11px] uppercase tracking-wider">
+            DOCUMENTARIES
+          </span>
+        </div>
+      </section>
+
+      <section id="video-grid" class="mt-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+    </main>
+
+    <footer class="mt-10 pt-5 border-t border-carbonborder flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left">
+      <div class="font-display text-base sm:text-lg tracking-wide text-snowy/90 uppercase">
+        MATT CELESTE — VIDEO EDITOR & MOTION DESIGNER
       </div>
-    </div>
+      <button id="footer-copy-btn" type="button" class="px-4 py-2 rounded-full bg-carboncard border border-carbonborder hover:border-yellowpunk text-yellowpunk font-bold text-xs uppercase tracking-wider transition">
+        COPY EMAIL (mattjefersonceleste@gmail.com)
+      </button>
+    </footer>
+
   </div>
 
   <script>
-    const PROJECTS = [
+    const videos = [
       {
-        id: 'doc-1',
-        category: 'documentary',
-        categoryLabel: 'Documentary',
-        title: 'THE LAST ANALOG ARCHIVE (22-MIN SHORT DOC)',
-        client: 'VICE / Independent Feature',
-        fps: '23.976 FPS • 4K DCI',
-        problemSolved: 'Turned 14 hours of unstructured archival B-roll and 3-camera interviews into a tight 22-minute narrative arc with a 71% average completion rate.',
-        software: ['Premiere Pro', 'DaVinci Resolve', 'iZotope RX'],
-        accent: '#F42902',
-        mode: 0
+        id: 'vid-1',
+        title: 'THE LAST ANALOG ARCHIVE — SHORT DOCUMENTARY',
+        category: 'DOCUMENTARIES',
+        runtime: '14:22',
+        youtubeId: 'LXb3EKWsInQ',
+        thumbnail: 'https://img.youtube.com/vi/LXb3EKWsInQ/maxresdefault.jpg'
       },
       {
-        id: 'mot-1',
-        category: 'motion',
-        categoryLabel: 'Motion Graphics',
-        title: 'FINTECH SERIES-B LAUNCH & 3D UI EXPLAINER',
-        client: 'BaseClub Protocol',
-        fps: '60 FPS • 4K UHD',
-        problemSolved: 'Built custom After Effects 3D camera-tracked UI cards and kinetic typography that increased paid ad thumb-stop rate from 19% to 44%.',
-        software: ['After Effects', 'Cinema 4D Lite', 'Premiere Pro'],
-        accent: '#B3FD00',
-        mode: 1
+        id: 'vid-2',
+        title: 'SERIES-B FINTECH 3D UI & KINETIC EXPLAINER',
+        category: 'MOTION GRAPHICS',
+        runtime: '01:45',
+        youtubeId: 'aqz-KE-bpKQ',
+        thumbnail: 'https://img.youtube.com/vi/aqz-KE-bpKQ/maxresdefault.jpg'
       },
       {
-        id: 'col-1',
-        category: 'color',
-        categoryLabel: 'Color Grading',
-        title: 'NOMADIC COFFEE — COMMERCIAL FILM PRINT GRADE',
-        client: 'Roast Collective',
-        fps: '24 FPS • ARRI LogC3',
-        problemSolved: 'Matched mixed Sony FX3 and ARRI Alexa Mini cameras under harsh midday sun using custom halation and Kodak 2383 print emulation.',
-        software: ['DaVinci Resolve Studio', 'Dehancer Pro'],
-        accent: '#38BDF8',
-        mode: 2
+        id: 'vid-3',
+        title: '10-BIT S-LOG3 TO KODAK 2383 FILM GRADE REEL',
+        category: 'COLOR GRADING',
+        runtime: '02:10',
+        youtubeId: 'tO01J-M3g0U',
+        thumbnail: 'https://img.youtube.com/vi/tO01J-M3g0U/maxresdefault.jpg'
       },
       {
-        id: 'evt-1',
-        category: 'events',
-        categoryLabel: 'Event Recap',
-        title: 'BOILER ROOM STAGE // 48-HOUR OVERNIGHT AFTERMOVIE',
-        client: 'Pulse Festival Manila',
-        fps: '59.94 FPS • 10-Bit S-Log3',
-        problemSolved: 'Delivered a beat-synced, speed-ramped 90-second mainstage recap + 3 vertical reels within 18 hours of doors closing.',
-        software: ['Premiere Pro', 'After Effects', 'DaVinci Resolve'],
-        accent: '#F42902',
-        mode: 3
+        id: 'vid-4',
+        title: 'PULSE MUSIC FESTIVAL — 48H OVERNIGHT AFTERMOVIE',
+        category: 'EVENT RECAPS',
+        runtime: '01:30',
+        youtubeId: 'ScMzIvxBSi4',
+        thumbnail: 'https://img.youtube.com/vi/ScMzIvxBSi4/maxresdefault.jpg'
       },
       {
-        id: 'doc-2',
-        category: 'documentary',
-        categoryLabel: 'Documentary',
-        title: 'INSIDE AN F1 TELEMETRY WAR ROOM',
-        client: 'Apex Motorsport Media',
-        fps: '23.976 FPS • 4K',
-        problemSolved: 'Combined fast-paced voiceover J-cuts with custom telemetry HUD data overlays so complex engineering felt like a thriller.',
-        software: ['Premiere Pro', 'After Effects', 'Audition'],
-        accent: '#B3FD00',
-        mode: 0
+        id: 'vid-5',
+        title: 'INSIDE AN F1 TELEMETRY WAR ROOM — MINI DOC',
+        category: 'DOCUMENTARIES',
+        runtime: '18:04',
+        youtubeId: 'ysz5S6PUM-U',
+        thumbnail: 'https://img.youtube.com/vi/ysz5S6PUM-U/maxresdefault.jpg'
       },
       {
-        id: 'mot-2',
-        category: 'motion',
-        categoryLabel: 'Motion Graphics',
-        title: 'TRUE CRIME MAP & DOSSIER MOTION PACKAGE',
-        client: '1.8M Sub YouTube Documentary Channel',
-        fps: '30 FPS • 4K',
-        problemSolved: 'Created a modular 3D newspaper, map flight, and timeline kit that kept viewer retention flat at 68% through the 15-minute mark.',
-        software: ['After Effects', 'GeoLayers 3', 'Illustrator'],
-        accent: '#F42902',
-        mode: 1
-      },
-      {
-        id: 'col-2',
-        category: 'color',
-        categoryLabel: 'Color Grading',
-        title: 'NEON RAIN — SHORT NARRATIVE THRILLER',
-        client: 'Indie Festival Selection',
-        fps: '24 FPS • RED R3D RAW',
-        problemSolved: 'Recovered blown-out neon street signage in RED RAW while preserving natural skin tones inside dark car interiors.',
-        software: ['DaVinci Resolve Studio', 'FilmConvert'],
-        accent: '#38BDF8',
-        mode: 2
-      },
-      {
-        id: 'evt-2',
-        category: 'events',
-        categoryLabel: 'Event Recap',
-        title: 'FOUNDERS SUMMIT KEYNOTE & VIP SIZZLE REEL',
-        client: 'Web3 & AI Summit',
-        fps: '29.97 FPS • 4K',
-        problemSolved: 'Blended crisp speaker soundbites with kinetic crowd energy and bold neo-brutalist lower thirds to sell out next year’s early bird tickets.',
-        software: ['Premiere Pro', 'After Effects'],
-        accent: '#B3FD00',
-        mode: 3
+        id: 'vid-6',
+        title: 'FOUNDERS SUMMIT KEYNOTE & HIGH-ENERGY RECAP',
+        category: 'EVENT RECAPS',
+        runtime: '02:18',
+        youtubeId: 'jNQXAC9IVRw',
+        thumbnail: 'https://img.youtube.com/vi/jNQXAC9IVRw/maxresdefault.jpg'
       }
     ];
 
-    function showToast(msg) {
-      const toast = document.getElementById('toast-notification');
-      const text = document.getElementById('toast-message');
-      text.textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
+    let activeCategory = 'ALL';
+    let activeVideoId = videos[0].id;
+
+    const mainPlayer = document.getElementById('main-player');
+    const activeTitleEl = document.getElementById('active-title');
+    const activeCategoryEl = document.getElementById('active-category');
+    const videoGridEl = document.getElementById('video-grid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-3');
       toast.classList.add('opacity-100', 'translate-y-0');
       setTimeout(() => {
         toast.classList.remove('opacity-100', 'translate-y-0');
-        toast.classList.add('opacity-0', 'translate-y-4');
-      }, 2600);
+        toast.classList.add('opacity-0', 'translate-y-3');
+      }, 2400);
     }
 
-    function copyTextToClipboard(text, message) {
+    function copyEmail(message) {
       const temp = document.createElement('textarea');
-      temp.value = text;
+      temp.value = 'mattjefersonceleste@gmail.com';
       document.body.appendChild(temp);
       temp.select();
       document.execCommand('copy');
@@ -783,518 +227,86 @@
       showToast(message);
     }
 
-    const projectsGrid = document.getElementById('projects-grid');
+    function loadVideo(video, shouldAutoplay) {
+      activeVideoId = video.id;
+      const autoplayFlag = shouldAutoplay ? 1 : 0;
+      mainPlayer.src = `https://www.youtube.com/embed/${video.youtubeId}?autoplay=${autoplayFlag}&rel=0`;
+      activeTitleEl.textContent = video.title;
+      activeCategoryEl.textContent = video.category;
+      renderGrid();
+    }
 
-    function renderProjects(filter = 'all') {
-      projectsGrid.innerHTML = '';
-      const list = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+    function renderGrid() {
+      const filtered = activeCategory === 'ALL'
+        ? videos
+        : videos.filter(v => v.category === activeCategory);
 
-      list.forEach((proj, idx) => {
-        const card = document.createElement('article');
-        card.className = 'bg-carbonlight border-2 border-carbonborder hover:border-yellowpunk rounded-[28px] p-4 sm:p-6 transition-all duration-300 flex flex-col justify-between group cursor-pointer';
+      videoGridEl.innerHTML = '';
+
+      filtered.forEach(video => {
+        const isSelected = video.id === activeVideoId;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = `text-left rounded-[20px] bg-carboncard p-3 transition-all duration-200 border-2 ${
+          isSelected
+            ? 'border-yellowpunk shadow-lg shadow-yellowpunk/10'
+            : 'border-carbonborder hover:border-snowy/40'
+        }`;
+
         card.innerHTML = `
-          <div>
-            <div class="relative aspect-video rounded-2xl overflow-hidden bg-carbon border border-carbonborder mb-4">
-              <canvas data-mode="${proj.mode}" data-accent="${proj.accent}" class="card-canvas w-full h-full block"></canvas>
-              <div class="absolute top-3 left-3 flex items-center gap-2">
-                <span class="px-3 py-1 rounded-full bg-carbon/90 border border-white/15 text-yellowpunk font-mono text-[11px] font-bold uppercase">${proj.categoryLabel}</span>
-                <span class="px-2.5 py-1 rounded-full bg-carbon/85 text-snowy/80 font-mono text-[10px]">${proj.fps}</span>
-              </div>
-              <div class="absolute bottom-3 right-3 w-10 h-10 rounded-full bg-redorange text-snowy flex items-center justify-center shadow-lg group-hover:bg-yellowpunk group-hover:text-carbon transition">
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-              </div>
-            </div>
-
-            <div class="font-mono text-xs text-snowy/50 uppercase">${proj.client}</div>
-            <h3 class="font-display text-xl sm:text-2xl text-snowy mt-1 group-hover:text-yellowpunk transition">${proj.title}</h3>
-
-            <div class="mt-3 p-3.5 rounded-2xl bg-carbon border border-carbonborder">
-              <div class="font-mono text-[10px] text-redorange font-bold uppercase tracking-wider mb-1">WHAT THE EDIT SOLVED</div>
-              <p class="text-xs sm:text-sm text-snowy/80 leading-relaxed">${proj.problemSolved}</p>
-            </div>
+          <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+            <img
+              src="${video.thumbnail}"
+              alt="${video.title}"
+              onerror="this.onerror=null;this.src='https://placehold.co/640x360/141418/FDFDFF?text=VIDEO+PREVIEW';"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/85 text-snowy font-bold text-[11px]">
+              ${video.runtime}
+            </span>
           </div>
-
-          <div class="mt-4 pt-3 border-t border-carbonborder flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap gap-1.5">
-              ${proj.software.map(s => `<span class="px-2.5 py-1 rounded-lg bg-carbon text-snowy/70 font-mono text-[11px] border border-carbonborder">${s}</span>`).join('')}
-            </div>
-            <span class="font-mono text-xs text-yellowpunk font-bold">Inspect Cut →</span>
+          <div class="mt-3 flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase tracking-wider ${
+              isSelected ? 'bg-yellowpunk text-carbon' : 'bg-redorange/20 text-redorange'
+            }">
+              ${video.category}
+            </span>
           </div>
+          <h3 class="mt-2 font-bold text-sm text-snowy leading-snug line-clamp-2">
+            ${video.title}
+          </h3>
         `;
-        card.addEventListener('click', () => openProjectModal(proj));
-        projectsGrid.appendChild(card);
-      });
 
-      initCardCanvases();
-    }
-
-    function initCardCanvases() {
-      const canvases = document.querySelectorAll('.card-canvas');
-      canvases.forEach((canvas, idx) => {
-        const ctx = canvas.getContext('2d');
-        const mode = parseInt(canvas.dataset.mode || '0', 10);
-        const accent = canvas.dataset.accent || '#F42902';
-        canvas.width = 480;
-        canvas.height = 270;
-        drawStylizedFrame(ctx, canvas.width, canvas.height, mode, accent, idx * 45);
-      });
-    }
-
-    function drawStylizedFrame(ctx, w, h, mode, accent, t) {
-      ctx.fillStyle = '#0D0D0F';
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.strokeStyle = 'rgba(253, 253, 255, 0.06)';
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 36) {
-        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-      }
-      for (let y = 0; y < h; y += 36) {
-        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-      }
-
-      if (mode === 0) {
-        const grad = ctx.createRadialGradient(w * 0.45, h * 0.45, 20, w * 0.5, h * 0.5, w * 0.65);
-        grad.addColorStop(0, 'rgba(244, 41, 2, 0.45)');
-        grad.addColorStop(1, 'rgba(13, 13, 15, 0.95)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.fillStyle = '#FDFDFF';
-        ctx.font = 'bold 24px "Archivo Black", sans-serif';
-        ctx.fillText('CHAPTER 01 // ARCHIVE', 32, h * 0.52);
-
-        ctx.fillStyle = '#B3FD00';
-        ctx.font = '12px "JetBrains Mono", monospace';
-        ctx.fillText('A-CAM SONY FX6  •  ISO 800  •  23.976 FPS', 32, h * 0.62);
-
-        for (let i = 0; i < 36; i++) {
-          const barH = 8 + Math.abs(Math.sin((t * 0.08) + i * 0.45)) * 28;
-          ctx.fillStyle = i % 4 === 0 ? '#B3FD00' : 'rgba(253,253,255,0.4)';
-          ctx.fillRect(32 + i * 11, h - 38 - barH, 6, barH);
-        }
-      } else if (mode === 1) {
-        ctx.save();
-        ctx.translate(w / 2, h / 2);
-        ctx.rotate(Math.sin(t * 0.02) * 0.08);
-        ctx.fillStyle = '#F42902';
-        ctx.fillRect(-130, -55, 260, 110);
-        ctx.strokeStyle = '#B3FD00';
-        ctx.lineWidth = 3;
-        ctx.strokeRect(-142 + Math.sin(t * 0.05) * 10, -64, 284, 128);
-        ctx.fillStyle = '#FDFDFF';
-        ctx.font = 'bold 28px "Archivo Black", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('KINETIC UI 3D', 0, 8);
-        ctx.restore();
-      } else if (mode === 2) {
-        const g1 = ctx.createLinearGradient(0, 0, w, h);
-        g1.addColorStop(0, '#092B36');
-        g1.addColorStop(0.55, '#1B1917');
-        g1.addColorStop(1, '#7C2D12');
-        ctx.fillStyle = g1;
-        ctx.fillRect(0, 0, w, h);
-
-        ctx.fillStyle = '#EAB308';
-        ctx.beginPath();
-        ctx.arc(w * 0.65, h * 0.45, 52, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#B3FD00';
-        ctx.lineWidth = 2;
-        ctx.strokeRect(w * 0.65 - 66, h * 0.45 - 66, 132, 132);
-        ctx.fillStyle = '#B3FD00';
-        ctx.font = '11px "JetBrains Mono", monospace';
-        ctx.fillText('QUALIFIER // SKIN 70 IRE', w * 0.65 - 66, h * 0.45 - 74);
-      } else {
-        for (let i = 0; i < 6; i++) {
-          ctx.strokeStyle = i % 2 === 0 ? '#F42902' : '#B3FD00';
-          ctx.lineWidth = 3;
-          ctx.beginPath();
-          ctx.arc(w / 2, h / 2, 20 + ((t * 1.5 + i * 28) % 140), 0, Math.PI * 2);
-          ctx.stroke();
-        }
-        ctx.fillStyle = '#FDFDFF';
-        ctx.font = 'bold 26px "Archivo Black", sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('128 BPM SPEED RAMP', w / 2, h / 2 + 8);
-        ctx.textAlign = 'left';
-      }
-    }
-
-    document.querySelectorAll('.filter-pill').forEach(btn => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-pill').forEach(b => {
-          b.className = 'filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carbonlight text-snowy/80 border border-carbonborder hover:border-snowy/40 transition';
+        card.addEventListener('click', () => {
+          loadVideo(video, true);
+          document.getElementById('showcase').scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
-        btn.className = 'filter-pill px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-yellowpunk text-carbon transition';
-        renderProjects(btn.dataset.filter);
-      });
-    });
 
-    const modal = document.getElementById('project-modal');
-    const modalCanvas = document.getElementById('modal-preview-canvas');
-    let activeModalProject = null;
-
-    function openProjectModal(proj) {
-      activeModalProject = proj;
-      document.getElementById('modal-category').textContent = proj.categoryLabel;
-      document.getElementById('modal-specs').textContent = `${proj.client} • ${proj.fps}`;
-      document.getElementById('modal-title').textContent = proj.title;
-      document.getElementById('modal-solution').textContent = proj.problemSolved;
-      document.getElementById('modal-software').innerHTML = proj.software
-        .map(s => `<span class="px-3 py-1 rounded-lg bg-carbon border border-carbonborder font-mono text-xs text-snowy">${s}</span>`)
-        .join('');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      modalCanvas.width = 720;
-      modalCanvas.height = 405;
-    }
-
-    document.getElementById('close-modal-btn').addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeModalProject = null;
-    });
-
-    document.getElementById('modal-book-similar').addEventListener('click', () => {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      activeModalProject = null;
-    });
-
-    const showreelCanvas = document.getElementById('showreel-canvas');
-    const showreelCtx = showreelCanvas.getContext('2d');
-    let reelPlaying = true;
-    let reelFrame = 0;
-    let currentChapter = 0;
-    let isAnamorphic = true;
-
-    const CHAPTER_NAMES = [
-      'CH 01 // DOCUMENTARY PACING & SOUND DESIGN',
-      'CH 02 // AFTER EFFECTS 3D KINETIC TYPOGRAPHY',
-      'CH 03 // 10-BIT DAVINCI RESOLVE COLOR GRADING',
-      'CH 04 // HIGH-ENERGY EVENT RECAP & SPEED RAMPS'
-    ];
-
-    function resizeShowreelCanvas() {
-      const rect = showreelCanvas.getBoundingClientRect();
-      if (rect.width > 0) {
-        showreelCanvas.width = 960;
-        showreelCanvas.height = 540;
-      }
-    }
-
-    function formatTimecode(frame) {
-      const fps = 24;
-      const f = frame % fps;
-      const totalSeconds = Math.floor(frame / fps);
-      const s = totalSeconds % 60;
-      const m = Math.floor(totalSeconds / 60) % 60;
-      const pad = n => String(n).padStart(2, '0');
-      return `00:${pad(m)}:${pad(s)}:${pad(f)}`;
-    }
-
-    function updateChapterUI(ch) {
-      currentChapter = ch;
-      document.getElementById('reel-scene-indicator').textContent = CHAPTER_NAMES[ch];
-      document.querySelectorAll('.reel-chapter-btn').forEach((btn, idx) => {
-        if (idx === ch) {
-          btn.className = 'reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-redorange text-snowy font-bold transition';
-        } else {
-          btn.className = 'reel-chapter-btn px-3 py-1.5 rounded-lg font-mono text-xs bg-carbonlight text-snowy/70 hover:text-snowy transition';
-        }
+        videoGridEl.appendChild(card);
       });
     }
 
-    document.querySelectorAll('.reel-chapter-btn').forEach(btn => {
+    filterButtons.forEach(btn => {
       btn.addEventListener('click', () => {
-        const ch = parseInt(btn.dataset.chapter, 10);
-        updateChapterUI(ch);
-      });
-    });
-
-    document.getElementById('reel-play-btn').addEventListener('click', () => {
-      reelPlaying = !reelPlaying;
-      document.getElementById('play-icon').classList.toggle('hidden', reelPlaying);
-      document.getElementById('pause-icon').classList.toggle('hidden', !reelPlaying);
-    });
-
-    showreelCanvas.addEventListener('click', () => {
-      document.getElementById('reel-play-btn').click();
-    });
-
-    document.getElementById('aspect-toggle-btn').addEventListener('click', () => {
-      isAnamorphic = !isAnamorphic;
-      document.getElementById('aspect-label').textContent = isAnamorphic ? '2.39:1 ANAMORPHIC' : '16:9 FULL GATE';
-      document.getElementById('letterbox-top').style.height = isAnamorphic ? '11%' : '0%';
-      document.getElementById('letterbox-bottom').style.height = isAnamorphic ? '11%' : '0%';
-    });
-
-    document.getElementById('toggle-embed-btn').addEventListener('click', () => {
-      document.getElementById('custom-embed-drawer').classList.toggle('hidden');
-    });
-
-    document.getElementById('load-yt-btn').addEventListener('click', () => {
-      const rawUrl = document.getElementById('yt-url-input').value.trim();
-      if (!rawUrl) {
-        showToast('Paste a valid YouTube link first');
-        return;
-      }
-      let videoId = '';
-      if (rawUrl.includes('v=')) {
-        videoId = rawUrl.split('v=')[1].split('&')[0];
-      } else if (rawUrl.includes('youtu.be/')) {
-        videoId = rawUrl.split('youtu.be/')[1].split('?')[0];
-      }
-      if (videoId) {
-        const iframe = document.getElementById('youtube-iframe');
-        iframe.src = `https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`;
-        iframe.classList.remove('hidden');
-        showreelCanvas.classList.add('hidden');
-        showToast('Custom YouTube Showreel Loaded!');
-      } else {
-        showToast('Could not parse YouTube ID from URL');
-      }
-    });
-
-    document.getElementById('reset-synth-btn').addEventListener('click', () => {
-      const iframe = document.getElementById('youtube-iframe');
-      iframe.src = '';
-      iframe.classList.add('hidden');
-      showreelCanvas.classList.remove('hidden');
-      showToast('Switched back to Interactive Demo Reel');
-    });
-
-    const colorStage = document.getElementById('color-comparison-stage');
-    const colorCanvas = document.getElementById('color-canvas');
-    const colorCtx = colorCanvas.getContext('2d');
-    const sliderDivider = document.getElementById('slider-divider');
-    let splitRatio = 0.5;
-    let isDraggingSlider = false;
-    let currentGradePreset = 0;
-
-    const GRADE_PRESETS = [
-      {
-        rawLabel: 'SONY FX6 S-LOG3 / S-GAMUT3.CINE',
-        gradedLabel: 'KODAK 2383 PRINT + WARM KEY',
-        skyRaw: '#676B70',
-        skyGraded: '#0A2E3D',
-        keyRaw: '#8D8782',
-        keyGraded: '#E07A48'
-      },
-      {
-        rawLabel: 'RED KOMODO R3D LOG3G10',
-        gradedLabel: 'CYBER HALATION + DEEP SHADOWS',
-        skyRaw: '#5E6068',
-        skyGraded: '#090D1A',
-        keyRaw: '#8E848C',
-        keyGraded: '#F42902'
-      },
-      {
-        rawLabel: 'ARRI ALEXA MINI LOG-C4',
-        gradedLabel: 'COMMERCIAL GOLDEN ANAMORPHIC',
-        skyRaw: '#747775',
-        skyGraded: '#143832',
-        keyRaw: '#948F86',
-        keyGraded: '#F59E0B'
-      }
-    ];
-
-    document.querySelectorAll('.grade-preset-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        currentGradePreset = parseInt(btn.dataset.grade, 10);
-        const p = GRADE_PRESETS[currentGradePreset];
-        document.getElementById('raw-profile-label').textContent = p.rawLabel;
-        document.getElementById('graded-profile-label').textContent = p.gradedLabel;
-
-        document.querySelectorAll('.grade-preset-btn').forEach((b, i) => {
-          b.className = i === currentGradePreset
-            ? 'grade-preset-btn px-4 py-2 rounded-xl font-mono text-xs bg-redorange text-snowy font-bold transition'
-            : 'grade-preset-btn px-4 py-2 rounded-xl font-mono text-xs bg-carbon border border-carbonborder text-snowy/80 hover:text-snowy transition';
+        activeCategory = btn.dataset.category;
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider bg-carboncard text-snowy/80 border border-carbonborder hover:border-snowy/40 transition';
         });
+        btn.className = 'filter-btn shrink-0 px-4 py-2 rounded-full text-xs font-extrabold uppercase tracking-wider bg-yellowpunk text-carbon transition';
+        renderGrid();
       });
     });
 
-    function renderSceneHalf(ctx, w, h, isGraded, preset, tick) {
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      if (!isGraded) {
-        grad.addColorStop(0, preset.skyRaw);
-        grad.addColorStop(0.6, '#5A5D60');
-        grad.addColorStop(1, '#444649');
-      } else {
-        grad.addColorStop(0, preset.skyGraded);
-        grad.addColorStop(0.6, '#141B24');
-        grad.addColorStop(1, '#090A0F');
-      }
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
-      const sunX = w * 0.52;
-      const sunY = h * 0.44;
-      const sunGrad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, 170);
-      if (!isGraded) {
-        sunGrad.addColorStop(0, 'rgba(195, 190, 182, 0.55)');
-        sunGrad.addColorStop(1, 'rgba(120, 120, 120, 0)');
-      } else {
-        sunGrad.addColorStop(0, preset.keyGraded);
-        sunGrad.addColorStop(0.5, 'rgba(244, 41, 2, 0.35)');
-        sunGrad.addColorStop(1, 'rgba(13, 13, 15, 0)');
-      }
-      ctx.fillStyle = sunGrad;
-      ctx.fillRect(0, 0, w, h);
-
-      ctx.fillStyle = isGraded ? '#08090C' : '#3E4044';
-      ctx.beginPath();
-      ctx.moveTo(0, h * 0.72);
-      ctx.lineTo(w * 0.25, h * 0.54);
-      ctx.lineTo(w * 0.48, h * 0.68);
-      ctx.lineTo(w * 0.76, h * 0.5);
-      ctx.lineTo(w, h * 0.66);
-      ctx.lineTo(w, h);
-      ctx.lineTo(0, h);
-      ctx.closePath();
-      ctx.fill();
-
-      ctx.fillStyle = isGraded ? preset.keyGraded : '#9B9690';
-      ctx.beginPath();
-      ctx.arc(w * 0.5, h * 0.48, 48, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = isGraded ? 'rgba(179, 253, 0, 0.5)' : 'rgba(255, 255, 255, 0.2)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(w * 0.36, h * 0.25, w * 0.28, h * 0.46);
-
-      ctx.fillStyle = isGraded ? '#B3FD00' : 'rgba(255,255,255,0.6)';
-      ctx.font = '12px "JetBrains Mono", monospace';
-      ctx.fillText(
-        isGraded ? 'DYNAMIC RANGE: FULL CONTRAST // LUT ACTIVE' : 'FLAT LOG CURVE // IRE 32–68 COMPRESSED',
-        28,
-        h - 24
-      );
-    }
-
-    function drawColorComparison(tick) {
-      colorCanvas.width = 960;
-      colorCanvas.height = 540;
-      const w = colorCanvas.width;
-      const h = colorCanvas.height;
-      const splitX = Math.floor(w * splitRatio);
-      const preset = GRADE_PRESETS[currentGradePreset];
-
-      colorCtx.save();
-      colorCtx.beginPath();
-      colorCtx.rect(0, 0, splitX, h);
-      colorCtx.clip();
-      renderSceneHalf(colorCtx, w, h, false, preset, tick);
-      colorCtx.restore();
-
-      colorCtx.save();
-      colorCtx.beginPath();
-      colorCtx.rect(splitX, 0, w - splitX, h);
-      colorCtx.clip();
-      renderSceneHalf(colorCtx, w, h, true, preset, tick);
-      colorCtx.restore();
-    }
-
-    function updateSliderFromPointer(clientX) {
-      const rect = colorStage.getBoundingClientRect();
-      const rel = (clientX - rect.left) / rect.width;
-      splitRatio = Math.max(0.06, Math.min(0.94, rel));
-      sliderDivider.style.left = `${splitRatio * 100}%`;
-    }
-
-    colorStage.addEventListener('mousedown', e => {
-      isDraggingSlider = true;
-      updateSliderFromPointer(e.clientX);
-    });
-    window.addEventListener('mousemove', e => {
-      if (isDraggingSlider) updateSliderFromPointer(e.clientX);
-    });
-    window.addEventListener('mouseup', () => {
-      isDraggingSlider = false;
-    });
-    colorStage.addEventListener('touchstart', e => {
-      isDraggingSlider = true;
-      updateSliderFromPointer(e.touches[0].clientX);
-    }, { passive: true });
-    colorStage.addEventListener('touchmove', e => {
-      if (isDraggingSlider) updateSliderFromPointer(e.touches[0].clientX);
-    }, { passive: true });
-    colorStage.addEventListener('touchend', () => {
-      isDraggingSlider = false;
+    document.getElementById('hire-btn').addEventListener('click', () => {
+      copyEmail('Copied mattjefersonceleste@gmail.com');
     });
 
-    let selectedScope = 'Documentary Edit';
-    let selectedRate = '$450 – $1,200';
-    let selectedDays = '4–6 Days';
-    let selectedUrgency = 'Standard Schedule';
-
-    function updateBriefEstimator() {
-      document.getElementById('est-days').textContent = selectedUrgency === '24H Rush Turnaround' ? '24 Hours' : selectedDays;
-      document.getElementById('est-rate').textContent = selectedRate;
-      const briefText = `Hi Matt,\n\nI'm looking to book a ${selectedScope} (${selectedUrgency}).\nEstimated budget range: ${selectedRate}.\n\nRaw footage link / project details: [Paste Link Here]`;
-      document.getElementById('brief-textarea').value = briefText;
-    }
-
-    document.querySelectorAll('.scope-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedScope = btn.dataset.scope;
-        selectedRate = btn.dataset.rate;
-        selectedDays = btn.dataset.days;
-        document.querySelectorAll('.scope-btn').forEach(b => {
-          b.className = 'scope-btn p-3.5 rounded-2xl border border-carbonborder bg-carbon text-left transition hover:border-snowy/40';
-        });
-        btn.className = 'scope-btn p-3.5 rounded-2xl border-2 border-yellowpunk bg-yellowpunk/10 text-left transition';
-        updateBriefEstimator();
-      });
+    document.getElementById('footer-copy-btn').addEventListener('click', () => {
+      copyEmail('Email copied: mattjefersonceleste@gmail.com');
     });
-
-    document.querySelectorAll('.urgency-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        selectedUrgency = btn.dataset.urgency;
-        document.querySelectorAll('.urgency-btn').forEach(b => {
-          b.className = 'urgency-btn py-2.5 px-3 rounded-xl border border-carbonborder bg-carbon text-xs font-bold text-snowy/75';
-        });
-        btn.className = 'urgency-btn py-2.5 px-3 rounded-xl border-2 border-redorange bg-redorange/15 text-xs font-bold text-snowy';
-        updateBriefEstimator();
-      });
-    });
-
-    document.getElementById('copy-brief-btn').addEventListener('click', () => {
-      const brief = document.getElementById('brief-textarea').value;
-      copyTextToClipboard(brief, 'Project Brief copied! Ready to DM or Email.');
-    });
-
-    document.getElementById('copy-email-btn').addEventListener('click', () => {
-      copyTextToClipboard('matt@celestecuts.com', 'Email address copied to clipboard!');
-    });
-
-    function animateMasterLoop() {
-      if (reelPlaying) {
-        reelFrame++;
-        if (reelFrame % 180 === 0) {
-          updateChapterUI((currentChapter + 1) % 4);
-        }
-        document.getElementById('reel-timecode').textContent = formatTimecode(reelFrame);
-      }
-
-      drawStylizedFrame(showreelCtx, showreelCanvas.width, showreelCanvas.height, currentChapter, '#F42902', reelFrame);
-      drawColorComparison(reelFrame);
-
-      if (activeModalProject) {
-        const mCtx = modalCanvas.getContext('2d');
-        drawStylizedFrame(mCtx, modalCanvas.width, modalCanvas.height, activeModalProject.mode, activeModalProject.accent, reelFrame);
-      }
-
-      requestAnimationFrame(animateMasterLoop);
-    }
 
     window.onload = function () {
-      resizeShowreelCanvas();
-      renderProjects('all');
-      updateBriefEstimator();
-      animateMasterLoop();
+      loadVideo(videos[0], false);
     };
   </script>
 </body>
